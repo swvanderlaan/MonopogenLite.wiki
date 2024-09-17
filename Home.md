@@ -206,9 +206,14 @@ You can download these data to some directory, `/path/to/1000G_reference`, as fo
 ```
 mkdir -v /path/to/1000G_reference
 cd /path/to/1000G_reference
-for CHR in $(seq 1 22) X Y MT; do
-   echo "Processing chromosome [${CHR}]";
-   wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr${CHR}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz;
+
+for CHR in $(seq 1 22) X; do
+   echo "Processing chromosome [${CHR}]"
+   if [[ "${CHR}" == "X" ]]; then
+      wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chrX.filtered.SNV_INDEL_SV_phased_panel.v2.vcf.gz
+   else
+      wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr${CHR}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
+   fi
 done
 ```
 
