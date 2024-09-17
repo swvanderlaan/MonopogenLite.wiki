@@ -11,7 +11,7 @@ This is a fork of the original [`MonopogenLite`](https://github.com/KChen-lab/Mo
 * [x] reproducible workflow to include 1000G phase 3 high-coverage b38 data including 3,202 individuals
 * [x] streamline code 
 * [x] added `--debug` and `--version` flags
-* [x] removed hard-coding of `--library-type`; now works with _smartseq2_ and _celseq2_, aside of _10x_ data
+* [x] removed hard-coding of `--platform-library`; now works with _smartseq2_ and _celseq2_, aside of _10x_ data
 * [x] removed hard-coding of `--nthreads` for the phasing step executed through `beagle`
 * [x] improved handling of per-sample or per-cell SNV calling and phasing
 * [x] added script to prepare outputs for TOPMed imputation
