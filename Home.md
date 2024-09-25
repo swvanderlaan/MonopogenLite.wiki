@@ -1,22 +1,26 @@
 Welcome to the `MonopogenLite` wiki!
 
-This is a fork of the original [`MonopogenLite`](https://github.com/KChen-lab/Monopogen) which works with python (3.7+), and `samtools`, `vcftools`, and `bcftools`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
+This is a fork of the original [`Monopogen `](https://github.com/KChen-lab/Monopogen) which works with python (3.7+), and `samtools`, `vcftools`, and `bcftools`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
 
-`MonopogenLite` was forked from `Monopogen` and edited as such to accommodate the work in [**MetaPlaq**](https://chanzuckerberg.com/science/programs-resources/cell-science/data-insights/metaplaq-integrative-single-cell-meta-analysis-for-atherosclerosis/). In **MetaPlaq** we meta-analyzed 140+ samples with single-cell RNA and ATAC sequencing data which have varying degrees of sequencing quality and depth. The main focus is on genetic ancestry inference and _cis_-acting expression quantitative trait loci (eQTL). Thus, `MonopogenLite` is a light-version of `Monopogen` and only includes the germline calling and phasing of single-nucleotide variants (SNVs) from single-cell sequencing data. It has a few improvements:
+`MonopogenLite` was forked from `Monopogen` and edited to accommodate the work in [**MetaPlaq**](https://chanzuckerberg.com/science/programs-resources/cell-science/data-insights/metaplaq-integrative-single-cell-meta-analysis-for-atherosclerosis/). In **MetaPlaq** we meta-analyzed 140+ samples with single-cell RNA and ATAC sequencing data which have varying degrees of sequencing quality and depth. The main focus is on genetic ancestry inference and _cis_-acting expression quantitative trait loci (eQTL). Thus, `MonopogenLite` is a light-version of `Monopogen` and only includes the germline calling and phasing of single-nucleotide variants (SNVs) from single-cell sequencing data. `MonopogenLite` has a few improvements over `Monopogen`:
 
-* [x] works with the newest versions of `bcftools`, `samtools`, `vcftools`, and `htslib`
-* [x] works with the version 4.1 of `beagle` which still includes the `gl=` option
-* [x] works with `python 3.9+`
-* [x] reproducible workflow to include a genome reference through [`refgenie`](http://refgenie.databio.org/en/latest/) 
-* [x] reproducible workflow to include 1000G phase 3 high-coverage b38 data including 3,202 individuals
-* [x] streamline code 
-* [x] added `--debug` and `--version` flags
-* [x] removed hard-coding of `--platform-library`; now works with _smartseq2_ and _celseq2_, aside of _10x_ data
-* [x] removed hard-coding of `--nthreads` for the phasing step executed through `beagle`
-* [x] improved handling of per-sample or per-cell SNV calling and phasing
-* [x] added script to prepare outputs for TOPMed imputation
-* [x] code improved to only calls bi-allelic SNVs, no structural, INDELs or multi-allelic variants are called
-* [x] added handling of chromosome X - Phased haploid male samples in the phased imputation panel are now converted from "0" or "1" to "0|0" or "1|1", respectively. 
+* [x] Works with the newest versions of `bcftools`, `samtools`, `vcftools`, and `htslib`.
+* [x] Works with the version 4.1 of `BEAGLE` which still includes the `gl` option.
+* [x] Works with `python 3.9+`.
+* [x] Reproducible workflow to include a genome reference through [`refgenie`](http://refgenie.databio.org/en/latest/).
+* [x] Reproducible workflow to include 1000G phase 3 high-coverage b38 data including 3,202 individuals.
+* [x] Streamline code.
+* [x] Added `--debug` and `--version` flags.
+* [x] Removed hard-coding of `--platform-library`; now works with _smartseq2_ and _celseq2_, aside of _10x_ data.
+* [x] Removed hard-coding of `--nthreads` for the phasing step executed through `BEAGLE`.
+* [x] Improved handling of per-sample or per-cell SNV calling and phasing.
+* [x] Added script to prepare outputs for TOPMed imputation.
+* [x] Code improved to only calls bi-allelic SNVs; no structural, INDELs or multi-allelic variants are called.
+* [x] Added handling of chromosome X - Phased haploid male samples in the phased imputation panel are now converted from "0" or "1" to "0|0" or "1|1", respectively. 
+* [x] Various utility-scrips:
+  * [x] `compare_vcf2ref.py` -- to compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
+  * [x] `variant_ref_checker.py` -- apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
+  * [x] `makediploidmalesX.py` -- make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file.
 
 ## Installation
 
@@ -120,12 +124,14 @@ Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](htt
 mamba install bioconda::htslib
 ```
 
-For the imputation and phasing we will require `BEAGLE v4.1+` which can be downloaded [here](http://faculty.washington.edu/browning/beagle/beagle.html). Here we create a folder to put `BEAGLE` into, and download [version 5.4](http://faculty.washington.edu/browning/beagle/beagle.html).
+For the imputation and phasing we will require `BEAGLE v4.1` which can be downloaded [here](http://faculty.washington.edu/browning/beagle/beagle.html). The reason for using v4.1 is that this version can handle genotype likelihood using the `gl` for the phasing step in `MonopogenLite`.
+
+Here we create a folder to put `BEAGLE` into, and download [version 4.1](http://faculty.washington.edu/browning/beagle/beagle.html).
 
 ```
 mkdir -v path/to/beagle
 cd path/to/beagle
-wget http://faculty.washington.edu/browning/beagle/beagle.06Aug24.a91.jar
+wget https://faculty.washington.edu/browning/beagle/beagle.27Jan18.7e1.jar
 cd ../
 chmod -Rv a+rwx beagle
 ```
@@ -133,8 +139,8 @@ chmod -Rv a+rwx beagle
 Next, we symlink it to the apps directory.
 
 ```
-cd path/to/Monopogen
-ln -sv path/to/beagle/beagle.06Aug24.a91.jar apps/beagle.jar
+cd path/to/MonopogenLite
+ln -sv path/to/beagle/beagle.27Jan18.7e1.jar apps/beagle.jar
 ```
 
 
@@ -201,20 +207,11 @@ refgenie pull hg38/fasta
 
 To infer known variants, we make use of 1000 Genome data [re-called and mapped to b38](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/). This directory contains 1000 Genomes Project (1kGP) high-coverage Illumina integrated phased panel which includes filtered SNV, INDEL, and SV (large deletions (DEL), insertions (INS), duplications (DUP), and inversions (INV)) variant calls across all 3,202 1kGP samples, _i.e._ including samples from 'ALL' populations.
 
-You can download these data to some directory, `/path/to/1000G_reference`, as follows:
+To properly download and parse the reference, use the following command:
 
 ```
-mkdir -v /path/to/1000G_reference
-cd /path/to/1000G_reference
-
-for CHR in $(seq 1 22) X; do
-   echo "Processing chromosome [${CHR}]"
-   if [[ "${CHR}" == "X" ]]; then
-      wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chrX.filtered.SNV_INDEL_SV_phased_panel.v2.vcf.gz
-   else
-      wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr${CHR}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
-   fi
-done
+cd path/to/MonopogenLite
+bash src/variant_ref_create.sh --resource-dir $(pwd)/resources --verbose
 ```
 
 > Note: Originally, `Monopogen` was developed to infer variants on the autosomal chromosomes. `MonopogenLite` includes inference of X chromosome too.
