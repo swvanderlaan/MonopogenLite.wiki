@@ -16,7 +16,7 @@ This is a fork of the original [`MonopogenLite`](https://github.com/KChen-lab/Mo
 * [x] improved handling of per-sample or per-cell SNV calling and phasing
 * [x] added script to prepare outputs for TOPMed imputation
 * [x] code improved to only calls bi-allelic SNVs, no structural, INDELs or multi-allelic variants are called
-* [ ] added handling of chromosome X - Issue to tackle: "To ensure proper ploidy of male samples in the phased panel, we converted “0|1”, “1|0”, and “1|1” GTs into a haploid representation (i.e. “1”) in nonPAR regions of chrX in males in the new (v2) version of the chrX VCF." We need to somehow filter out those haploid representations from the nonPAR region - in other words ignore the nonPAR region (for now). 
+* [x] added handling of chromosome X - Phased haploid male samples in the phased imputation panel are now converted from "0" or "1" to "0|0" or "1|1", respectively. 
 
 ## Installation
 
