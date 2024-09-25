@@ -1,9 +1,9 @@
-We created a number of utility scripts for `MonopogenLite` listed below. The function of each is described on a separate page. 
+We created a number of utility scripts for `MonopogenLite` listed below. The function and use of each is described below in detail. 
 
 * [x] `variant_ref_create.sh` -- create the necessary reference for the phasing-step in `MonopogenLite`, and the reference list for `cellsnp`.
-* [x] `compare_vcf2ref.py` -- to compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
-* [x] `variant_ref_checker.py` -- apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
 * [x] `makediploidmalesX.py` -- make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file.
+* [x] `variant_ref_checker.py` -- apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
+* [x] `compare_vcf2ref.py` -- to compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
 
 # Reference creation
 
@@ -47,11 +47,13 @@ Execute the following command to download, filter, normalize, and annotate the V
 ./variant_reference_creator.sh --resource-dir /path/to/resources --af 0.001 --af-field AF_EUR --variant-type snp --verbose
 ```
 
+# Make diploid chrX
+Make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file.
+
 # Check reference
 Apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
 
 # Compare VCF with reference
 compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants
 
-# Make diploid chrX
-Make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file.
+
