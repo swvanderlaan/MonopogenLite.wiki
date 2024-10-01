@@ -97,28 +97,42 @@ mamba activate monopogen
 Now, we're ready to install some packages.
 
 ```
-mamba install openjdk">=1.8.0" pandas">=1.2.3" numpy">1.19.5" scipy">=1.6.3" pillow">=8.2.0"
+mamba install openjdk pandas numpy scipy pillow polars
 ```
 
-We need `pysam` too:
+> Note: if your system doesn't support multithreading such as a HPC does, install `polars-lts-cpu` instead of `polars`.
+
+We need `pysam` too to handle `VCF`-files:
 
 ```
-pip install pysam">=0.16.0"
+pip install pysam 
+```
+
+And for some plots we'll need `cmcrameri`:
+
+```
+pip install cmcrameri
+```
+
+As well as `tectonic` to create `PDF`-files:
+
+```
+mamba install -c conda-forge tectonic
 ```
 
 We also want `samtools` and `bcftools`. 
 
-> Note: `Monopogen` was written based on these specific versions of `samtools==1.2` and `bcftools==1.8`. As there is a difference in flags between `samtools` 1.2 and the current version (1.20), we will use these specific versions so as not to cause problems downstream. `MonopogenLite.py` was adapted to work with these specific versions in the near future. 
+> Note: `Monopogen` was written based on these specific versions of `samtools==1.2` and `bcftools==1.8`. Changing these to newer versions causes problems downstream. 
 > Disadvantage of using these older versions:
 > * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
 > * other functions and speed improvements
+> `MonopogenLite` was adapted to work with these specific versions in the near future. 
 
 ```
 mamba install bioconda::samtools bioconda::bcftools bioconda::vcftools
 ```
 
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
-
 
 ```
 mamba install bioconda::htslib
@@ -214,4 +228,17 @@ cd path/to/MonopogenLite
 bash src/variant_ref_create.sh --resource-dir $(pwd)/resources --verbose
 ```
 
+I did not add an automatic removal of intermediate files. You should check yourself what is produced, and decide whether you want to keep them - they could be handy in other scenarios not related to `MonopogenLite`. In either case, should you decide to want to delete them, you can. _**Just make sure to keep all these files:**_
+
+`1kGP_high_coverage_Illumina.SNVonly_poly.filtered_${AF_FIELD}_${AF_SCI}.norm.fixvariantid.chr*`
+
 > Note: Originally, `Monopogen` was developed to infer variants on the autosomal chromosomes. `MonopogenLite` includes inference of X chromosome too.
+
+
+Optionally, you can check the reference files you just created by providing just one VCF-file of a (randomly chosen) chromosome. To do so, use this:
+
+```
+bash src/submit_variant_ref_checker.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr1.vcf.gz --verbose
+```
+
+> Note: you may want to compare with `cellsnp` -- thus `variant_ref_create.sh` automatically creates the necessary input for `cellsnp`.
