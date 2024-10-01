@@ -228,12 +228,30 @@ cd path/to/MonopogenLite
 bash src/variant_ref_create.sh --resource-dir $(pwd)/resources --verbose
 ```
 
-I did not add an automatic removal of intermediate files. You should check yourself what is produced, and decide whether you want to keep them - they could be handy in other scenarios not related to `MonopogenLite`. In either case, should you decide to want to delete them, you can. _**Just make sure to keep all these files:**_
+These 1000G reference data are phased, but the males are all haploid on chromosome X; meaning genotype `0` (or `1`) instead of `0|0` (or `1|1`). So, you will have to fix the haploid males on chromosome X to trick `BEAGLE` into also phasing chromosome X in `MonopogenLite`. 
+
+```
+bash src/submit_makediploidmalesX.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz --output $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.makediploid.chrX.vcf.gz --debug
+```
+
+I did not add an automatic `mv` (moving) of files, nor did I add an automatic removal (`rm`) of intermediate files. You should check yourself what is produced, and decide whether you want to keep them - they could be handy in other scenarios not related to `MonopogenLite`. 
+
+In either case, prior to deleting anything you **must do** this:
+
+```
+mv -v resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.haploid.chrX.vcf.gz
+mv -v resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz.tbi resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.haploid.chrX.vcf.gz.tbi
+mv -v resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.makediploid.chrX.vcf.gz resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz
+mv -v resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.makediploid.chrX.vcf.gz.tbi resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz.tbi
+```
+
+This way, you keep the phased haploid data too. 
+
+And afterwards, should you decide to want to delete intermediate files, you can delete these. **Just make sure to keep all these files:**
 
 `1kGP_high_coverage_Illumina.SNVonly_poly.filtered_${AF_FIELD}_${AF_SCI}.norm.fixvariantid.chr*`
 
-> Note: Originally, `Monopogen` was developed to infer variants on the autosomal chromosomes. `MonopogenLite` includes inference of X chromosome too.
-
+> Note: Originally, `Monopogen` was developed to infer variants on the autosomal chromosomes. `MonopogenLite` includes inference of X chromosome too. 
 
 Optionally, you can check the reference files you just created by providing just one VCF-file of a (randomly chosen) chromosome. To do so, use this:
 
@@ -241,4 +259,10 @@ Optionally, you can check the reference files you just created by providing just
 bash src/submit_variant_ref_checker.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr1.vcf.gz --verbose
 ```
 
-> Note: you may want to compare with `cellsnp` -- thus `variant_ref_create.sh` automatically creates the necessary input for `cellsnp`.
+This will automatically create stats and plots for each chromosome. 
+
+## CellSNP
+
+You may want to compare with `cellsnp`. The great thing is that `variant_ref_create.sh` automatically creates the necessary input for `cellsnp`. A big difference is that `cellsnp` does use `BEAGLE` to phase the data, and it only requires a `VCF`-file with a list of variants; no (phased) genotypes are needed. 
+
+You'll note these files `1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr#.cellsnp.` and `1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr1_22X.cellsnp.vcf.gz` in the `resources` directory. The former are reference files formatted according to `cellsnp`-specifications per chromosome, the latter is the combined list of variants as a reference file to be used by `cellsnp`.
