@@ -10,7 +10,7 @@ We created a number of utility scripts for `MonopogenLite` listed below. The fun
 For these scripts some additional packages are needed. You'll have to install these first in the `monopogen` environment you created for `MonopogenLite`. 
 
 ```
-mamba install matplotlib cmcrameri pysam
+mamba install matplotlib cmcrameri pysam 
 ```
 
 # Reference creation
