@@ -5,6 +5,14 @@ We created a number of utility scripts for `MonopogenLite` listed below. The fun
 * [x] `variant_ref_checker.py` -- apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
 * [x] `compare_vcf2ref.py` -- to compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
 
+# Environment and packages
+
+For these scripts some additional packages are needed. You'll have to install these first in the `monopogen` environment you created for `MonopogenLite`. 
+
+```
+mamba install matplotlib cmcrameri pysam
+```
+
 # Reference creation
 
 This bash script, named **Variant Reference Creator**, automates the process of downloading, filtering, normalizing, and annotating VCF files from the 1000 Genomes Project for chromosomes 1-22 and X. It is designed to create a variant reference panel focusing on bi-allelic SNPs. The script operates in a SLURM-based high-performance computing environment and uses `bcftools` to manipulate and process VCF files.
