@@ -126,6 +126,7 @@ We also want `samtools` and `bcftools`.
 > Disadvantage of using these older versions:
 > * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
 > * other functions and speed improvements
+>
 > `MonopogenLite` was adapted to work with these specific versions in the near future. 
 
 ```
