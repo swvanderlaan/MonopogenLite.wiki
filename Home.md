@@ -133,6 +133,16 @@ We also want `samtools` and `bcftools`.
 mamba install bioconda::samtools bioconda::bcftools bioconda::vcftools
 ```
 
+It could be that `bcftools --version` is not working for you; you'll get `bcftools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory`. You can fix this by doing the following:
+
+```
+mamba install -c bioconda openssl
+mamba remove bcftools
+mamba install -c bioconda bcftools 
+```
+
+This should fix the error. 
+
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
 
 ```
