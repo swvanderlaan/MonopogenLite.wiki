@@ -130,7 +130,7 @@ We also want `samtools` and `bcftools`.
 > `MonopogenLite` was adapted to work with these specific versions: `vcftools` (`v0.1.16`), `samtools` and `bcftools` at `v1.21`, and `tabix` and `htslib` at `v1.20`. 
 
 ```
-mamba install bioconda::samtools bioconda::bcftools bioconda::vcftools
+mamba install -c bioconda samtools>=1.21 bcftools>=1.21 vcftools>=0.1.16
 ```
 
 It could be that `bcftools --version` is not working for you; you'll get `bcftools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory`. You can fix this by doing the following:
@@ -146,7 +146,7 @@ This should fix the error.
 Lastly, we make sure to get `tabix` and `bgzip` which are part of [`htslib`](http://www.htslib.org/download/).
 
 ```
-mamba install bioconda::htslib
+mamba install htslib>=1.21
 ```
 
 For the imputation and phasing we will require `BEAGLE v4.1` which can be downloaded [here](http://faculty.washington.edu/browning/beagle/beagle.html). The reason for using v4.1 is that this version can handle genotype likelihood using the `gl` for the phasing step in `MonopogenLite`.
