@@ -1,10 +1,10 @@
 Welcome to the `MonopogenLite` wiki!
 
-This is a fork of the original [`Monopogen `](https://github.com/KChen-lab/Monopogen) which works with python (3.9+), and `vcftools` (`v0.1.16`), and `samtools`, `bcftools`, and `htslib` `v1.21`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
+This is a fork of the original [`Monopogen `](https://github.com/KChen-lab/Monopogen) which works with python (3.9+), and `vcftools` (`v0.1.16`), `samtools` and `bcftools` (`v1.21`), and `tabix` and `htslib` at `v1.20`, as well as in the context of `Rocky8` (Linux) and macOS Sequoia with [`brew`](https://brew.sh). 
 
 `MonopogenLite` was forked from `Monopogen` and edited to accommodate the work in [**MetaPlaq**](https://chanzuckerberg.com/science/programs-resources/cell-science/data-insights/metaplaq-integrative-single-cell-meta-analysis-for-atherosclerosis/). In **MetaPlaq** we meta-analyzed 140+ samples with single-cell RNA and ATAC sequencing data which have varying degrees of sequencing quality and depth. The main focus is on genetic ancestry inference and _cis_-acting expression quantitative trait loci (eQTL). Thus, `MonopogenLite` is a light-version of `Monopogen` and only includes the germline calling and phasing of single-nucleotide variants (SNVs) from single-cell sequencing data. `MonopogenLite` has a few improvements over `Monopogen`:
 
-* [x] Works with the newest versions of `bcftools`, `samtools`, `vcftools`, and `htslib`.
+* [x] Works with the newest versions of `bcftools`, `samtools`, `vcftools`, `tabix`, and `htslib`.
 * [x] Works with the version 4.1 of `BEAGLE` which still includes the `gl` option.
 * [x] Works with `python 3.9+`.
 * [x] Reproducible workflow to include a genome reference through [`refgenie`](http://refgenie.databio.org/en/latest/).
@@ -127,7 +127,7 @@ We also want `samtools` and `bcftools`.
 > * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
 > * other functions and speed improvements
 >
-> `MonopogenLite` was adapted to work with these specific versions: `vcftools` (`v0.1.16`), and `samtools`, `bcftools`, and `htslib` `v1.21`. 
+> `MonopogenLite` was adapted to work with these specific versions: `vcftools` (`v0.1.16`), `samtools` and `bcftools` at `v1.21`, and `tabix` and `htslib` at `v1.20`. 
 
 ```
 mamba install bioconda::samtools bioconda::bcftools bioconda::vcftools
