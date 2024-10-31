@@ -13,7 +13,7 @@ For these scripts some additional packages are needed. You'll have to install th
 mamba install matplotlib cmcrameri pysam 
 ```
 
-# Reference creation
+# Variant Reference Creator -- `variant_ref_create.sh`
 
 This bash script, named **Variant Reference Creator**, automates the process of downloading, filtering, normalizing, and annotating VCF files from the 1000 Genomes Project for chromosomes 1-22 and X. It is designed to create a variant reference panel focusing on bi-allelic SNPs. The script operates in a SLURM-based high-performance computing environment and uses `bcftools` to manipulate and process VCF files.
 
@@ -55,13 +55,13 @@ Execute the following command to download, filter, normalize, and annotate the V
 ./variant_reference_creator.sh --resource-dir /path/to/resources --af 0.001 --af-field AF_EUR --variant-type snp --verbose
 ```
 
-# Make diploid chrX
+# Make diploid chrX -- `makediploidmalesX.py`
 Make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file.
 
-# Check reference
+# Check reference -- `variant_ref_checker.py`
 Apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
 
-# Compare VCF with reference
+# Compare VCF with reference -- `compare_vcf2ref.py`
 compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants
 
 
