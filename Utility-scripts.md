@@ -15,45 +15,38 @@ mamba install matplotlib cmcrameri pysam
 
 ## `variant_ref_create.sh`
 
-This bash script, named **Variant Reference Creator**, automates the process of downloading, filtering, normalizing, and annotating VCF files from the 1000 Genomes Project for chromosomes 1-22 and X. It is designed to create a variant reference panel focusing on bi-allelic SNPs. The script operates in a SLURM-based high-performance computing environment and uses `bcftools` to manipulate and process VCF files.
+This bash script, named **Variant Reference Creator**, automates the process of downloading, filtering, normalizing, and annotating VCF files from the 1000 Genomes Project for chromosomes 1-22 and X. It is designed to create a variant reference panel focusing on bi-allelic SNPs above a specified allele frequency (AF) threshold, while processing each chromosome independently. The script operates in a SLURM-based high-performance computing environment and uses `bcftools` to manipulate and process VCF files.
 
 ### Key Features
-**Variant Reference Creator** has a number of key features.
+- **Automated VCF Downloading**: The script retrieves VCF files for chromosomes 1-22 and X from the 1000 Genomes Project. By default it is downloading GRCh38 (a.k.a. hg38 or b38), however, it can easily be adapted for b37 (hg19).
+- **Filtering and Annotation**: It applies allele frequency filtering, retains only bi-allelic SNPs, and dynamically incorporates allele frequency field names in the output.
+- **Multi-step Processing**:
+  - **Normalization**: Normalizes and indexes filtered VCF files.
+  - **Annotation**: Updates VCF IDs for consistency.
+  - **Subsetting for CellSNP**: Creates a subset of variants compatible with cellSNP applications.
+- **Concatenation**: Combines individual chromosome VCF files into a single reference VCF file for easy reference panel usage.
 
-* _Allele Frequency (AF) Filtering:_ The script allows users to specify an allele frequency threshold (`--af`, default: `0.0005`) and the AF field to use (`--af-field`) with possible options `AF`, `AF_EUR`, `AF_EAS`, `AF_SAS`, `AF_AMR`, or `AF_AFR`.
-* _Chromosome Processing:_ The script processes each chromosome (1-22 and X) in parallel using a SLURM job array.
-* _Homozygous Variant Removal for Chromosome X:_ The script handles chromosome X differently by not filtering homozygous calls (0 or 1).
-* _Dynamic File Naming:_ The output filenames dynamically include the AF field and AF threshold in scientific notation.
-
-### SLURM Integration
-Multiple SLURM jobs are submitted to handle the following tasks.
-
-* _Download_: Downloads phased high-coverage VCF files for chromosomes 1-22 and X.
-* _Filter_: Filters VCFs to retain only bi-allelic SNPs with AF above the specified threshold.
-* _Normalize_: Normalizes the filtered VCF files to remove duplicates and fix reference mismatches.
-* _Annotate_: Annotates VCF files to update or create variant IDs.
-* _Subset_ for `cellsnp`: Subsets the VCF to prepare it for `cellsnp`.
-* _Concatenate_: Concatenates the individual chromosome VCFs into a single file.
-
+### Dependencies and Setup
+- **Environment**: Requires `mamba` for activating the Monopogen environment, `bcftools` for VCF manipulation, and `refgenie` for obtaining reference genome paths.
+- **SLURM Configuration**: Supports custom SLURM configurations, including partition choice, memory, CPU allocation, and mail notifications.
 
 ### Usage
-The script accepts several command-line arguments.
+1. **Arguments**:
+   - `--resource-dir`: Directory to store downloaded and processed files (required).
+   - `--af-field`: Specifies the allele frequency field (e.g., AF, AF_EUR).
+   - `--af`: Allele frequency threshold for filtering (default 0.0005).
+   - `--variant-type`: Filter by variant type (default is "snp").
+   - `--partition`: SLURM partition for job allocation (default "cpu").
+   - `--verbose`: Enables detailed output for logging.
 
-* `--resource-dir`: Specifies the directory for input and output files.
-* `--af-field`: Specifies the allele frequency field to use (default: `AF`).
-* `--af`: Specifies the allele frequency threshold (default: `0.0005`).
-* `--variant-type`: Specifies the variant type filter (default: `snp`).
-* `--verbose`: Enables verbose output.
+2. **Example Command**:
+   ```
+   bash variant_reference_creator.sh --resource-dir /path/to/resources --af-field AF --af 0.01 --partition gpu --verbose
+   ```
+   This command will download, filter, normalize, and annotate the VCF files with an allele frequency threshold of 1%, utilizing the GPU partition on SLURM.
 
-### Dependencies
-Monopogen Environment: The script requires the `monopogen` environment to be activated, which includes `bcftools` and other dependencies. Please review the installation instructions to create the `monopogen` environment.
-
-### How to use it
-Execute the following command to download, filter, normalize, and annotate the VCF files, keeping variants with an allele frequency greater than 0.1% in the European population.
-
-```
-./variant_reference_creator.sh --resource-dir /path/to/resources --af 0.001 --af-field AF_EUR --variant-type snp --verbose
-```
+3. **Output**:
+   - Filtered, annotated, and concatenated VCF file stored in the specified resource directory.
 
 ## `submit_makediploidmalesX.sh`
 Make haploid males diploid, or reverse male diploid genotypes to haploid on chromosome X in a given VCF-file. 
