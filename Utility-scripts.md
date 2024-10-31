@@ -13,7 +13,7 @@ For these scripts some additional packages are needed. You'll have to install th
 mamba install matplotlib cmcrameri pysam 
 ```
 
-## Variant Reference Creator - `variant_ref_create.sh`
+## `submit_makediploidmalesX.sh`
 
 This bash script, named **Variant Reference Creator**, automates the process of downloading, filtering, normalizing, and annotating VCF files from the 1000 Genomes Project for chromosomes 1-22 and X. It is designed to create a variant reference panel focusing on bi-allelic SNPs. The script operates in a SLURM-based high-performance computing environment and uses `bcftools` to manipulate and process VCF files.
 
@@ -85,7 +85,7 @@ Make haploid males diploid, or reverse male diploid genotypes to haploid on chro
 bash submit_makediploidmalesX.sh --input sample.vcf.gz --output processed_sample.vcf.gz --chunk-size 50 --partition gpu --account research_group --verbose
 ```
 
-## Check reference - `submit_variant_ref_checker.sh`
+## `submit_variant_ref_checker.sh`
 Apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
 
 ### Key Features
@@ -114,7 +114,7 @@ Apply `bcftools stat` to calculate statistics on the newly generated reference f
 bash submit_variant_ref_checker.sh --input sample.vcf.gz --mpg-dir /path/to/MonopogenLite --partition cpu --cpus 4 --mem 16G --dry-run
 ```
 
-## Compare VCF with reference - `compare_vcf2ref.py`
+## `compare_vcf2ref.py`
 Compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
 
 The **CompareVCFs** Python script is designed to compare variants between two VCF files—an input VCF and a reference VCF—to identify overlapping and non-overlapping variants. This tool is particularly useful in genomic research for identifying unique variants in large datasets.
