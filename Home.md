@@ -17,6 +17,7 @@ This is a fork of the original [`Monopogen `](https://github.com/KChen-lab/Monop
 * [x] Added script to prepare outputs for TOPMed imputation.
 * [x] Code improved to only calls bi-allelic SNVs; no structural, INDELs or multi-allelic variants are called.
 * [x] Added handling of chromosome X - Phased haploid male samples in the phased imputation panel are now converted from "0" or "1" to "0|0" or "1|1", respectively. 
+* [x] Utilities work with regular cpu or gpu.
 * [x] Various utility-scrips:
   * [x] `compare_vcf2ref.py` -- to compare a given VCF-file to a common reference VCF-file and list the non-overlapping variants.
   * [x] `variant_ref_checker.py` -- apply `bcftools stat` to calculate statistics on the newly generated reference file (including plotting).
