@@ -125,7 +125,7 @@ We also want `samtools` and `bcftools`.
 
 > Note: `Monopogen` was written based on these specific versions of `samtools==1.2` and `bcftools==1.8`. Changing these to newer versions causes problems downstream. 
 > Disadvantage of using these older versions:
-> * `index` is not implemented in `samtools v1.2` (`amtools-htslib-API: bam_index_build2() not yet implemented`)
+> * `index` is not implemented in `samtools v1.2` (`samtools-htslib-API: bam_index_build2() not yet implemented`)
 > * other functions and speed improvements
 >
 > `MonopogenLite` was adapted to work with these specific versions: `vcftools` (`v0.1.16`), `samtools` and `bcftools` at `v1.21`, and `tabix` and `htslib` at `v1.20`. 
