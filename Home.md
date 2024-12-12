@@ -139,7 +139,7 @@ It could be that `bcftools --version` is not working for you; you'll get `bcftoo
 ```
 mamba install -c bioconda openssl
 mamba remove bcftools
-mamba install -c bioconda bcftools 
+mamba install -c bioconda bcftools=1.21
 ```
 
 This should fix the error. 
