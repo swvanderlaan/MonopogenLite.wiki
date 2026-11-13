@@ -255,7 +255,7 @@ bash src/variant_ref_create.sh --resource-dir $(pwd)/resources --verbose
 These 1000G reference data are phased, but the males are all haploid on chromosome X; meaning genotype `0` (or `1`) instead of `0|0` (or `1|1`). So, you will have to fix the haploid males on chromosome X to trick `BEAGLE` into also phasing chromosome X in `MonopogenLite`. 
 
 ```
-bash src/submit_makediploidmalesX.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz --output $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.makediploid.chrX.vcf.gz --mpg-dir $(pwd) 
+bash src/makediploidmalesX_submit.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chrX.vcf.gz --output $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.makediploid.chrX.vcf.gz --mpg-dir $(pwd) 
 ```
 
 You can use `--verbose` and `--debug` to get extensive output for each step, including which variants are processed. However, this produces a lot of data - I'd advise against it.
@@ -284,7 +284,7 @@ And afterwards, should you decide to want to delete intermediate files, you can 
 Optionally, you can check the reference files you just created by providing just one VCF-file of a (randomly chosen) chromosome. To do so, use this:
 
 ```
-bash src/submit_variant_ref_checker.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr1.vcf.gz --mpg-dir $(pwd) --verbose
+bash src/variant_ref_checker_submit.sh --input $(pwd)/resources/1kGP_high_coverage_Illumina.SNVonly_poly.filtered_AF_5e-04.norm.fixvariantid.chr1.vcf.gz --mpg-dir $(pwd) --verbose
 ```
 
 This will automatically create stats and plots for each chromosome. You can inspect these to make sure the reference was created properly.
